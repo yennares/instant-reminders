@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instant Reminders - Quick, Private, Simple</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-title">⏰ Instant Reminders</div>
+        </div>
+    </header>
+
+    <main>
+        <div class="ad-container top-ad">
+            <div class="ad-placeholder">AdSense Top Banner (728x90 / Responsive)</div>
+            </div>
+
+        <div class="content-with-vertical-ads">
+            <div class="ad-container vertical-ad left-ad">
+                <div class="ad-placeholder">AdSense Skyscraper (120x600 / 160x600) - Left</div>
+                </div>
+
+            <div class="main-content-section">
+                <h1>Your Quick & Private Reminders</h1>
+                <p class="tagline enhanced-tagline">
+                    <span class="icon-sparkle">✨</span>
+                    <span class="tagline-text">Set it, get it, forget it. <span class="highlight">No accounts, no tracking.</span></span>
+                    <span class="icon-lock">🔒</span>
+                </p>
+
+                <div class="input-group">
+                    <label for="reminderTime">When do you need a reminder?</label>
+                    <input type="datetime-local" id="reminderTime">
+                </div>
+
+                <div class="input-group">
+                    <label for="reminderMessage">What's the reminder?</label>
+                    <textarea id="reminderMessage" placeholder="e.g., Take a break in 15 minutes, Call team at 4 PM"></textarea>
+                </div>
+
+                <button class="primary-btn" onclick="addReminder()">Set Reminder</button>
+
+                <p id="statusMessage"></p>
+
+                <h2>Active Reminders</h2>
+                <div id="remindersList">                    
+                    <div id="noRemindersMessage" class="no-reminders">No reminders set.</div>
+                </div>
+            </div>
+
+            <div class="ad-container vertical-ad right-ad">
+                <div class="ad-placeholder">AdSense Skyscraper (120x600 / 160x600) - Right</div>
+                </div>
+        </div>
+
+        <div class="ad-container middle-ad">
+            <div class="ad-placeholder">AdSense Middle Banner (Responsive)</div>
+            </div>
+
+        <div class="cards-section">
+            <div class="info-card">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20ZM12.5 7H11V13L16.25 16.15L17 14.92L12.5 12.25V7Z" />
+                    </svg>
+                    What is this?
+                </h3>
+                <p>Instant Reminders is a simple, browser-based tool to help you remember tasks. Set a time, add a
+                    message, and your browser will alert you when it's time.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 2C6.47 2 2 6.47 2 12C2 17.53 6.47 22 12 22C17.53 22 22 17.53 22 12C22 6.47 17.53 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20ZM12 6C9.79 6 8 7.79 8 10C8 12.21 9.79 14 12 14C14.21 14 16 12.21 16 10C16 7.79 14.21 6 12 6ZM12 12C10.9 12 10 11.1 10 10C10 8.9 10.9 8 12 8C13.1 8 14 8.9 14 10C14 11.1 13.1 12 12 12Z" />
+                    </svg>
+                    How it works
+                </h3>
+                <p>Your reminders are stored directly in your browser's memory and are processed locally. No data is
+                    sent to a server, ensuring complete privacy.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 1C5.9 1 1 5.9 1 12C1 18.1 5.9 23 12 23C18.1 23 23 18.1 23 12C23 5.9 18.1 1 12 1ZM12 21C7.04 21 3 16.96 3 12C3 7.04 7.04 3 12 3C16.96 3 21 7.04 21 12C21 16.96 16.96 21 12 21ZM12.5 12H17.25C17.66 12 18 12.34 18 12.75V13.25C18 13.66 17.66 14 17.25 14H12.5C12.22 14 12 13.78 12 13.5V10.5C12 10.22 12.22 10 12.5 10H17.25C17.66 10 18 10.34 18 10.75V11.25C18 11.66 17.66 12 17.25 12ZM7.75 12H11C11.33 12 11.5 12.17 11.5 12.5V13.5C11.5 13.83 11.33 14 11 14H7.75C7.34 14 7 13.66 7 13.25V12.75C7 12.34 7.34 12 7.75 12Z" />
+                    </svg>
+                    Privacy First
+                </h3>
+                <p>Since nothing is sent to a server, there's no data to collect, track, or share. This is a truly
+                    private reminder service, designed just for you.</p>
+            </div>
+        </div>
+        <div class="ad-container bottom-ad">
+            <div class="ad-placeholder">AdSense Bottom Banner (728x90 / Responsive)</div>
+            </div>
+    </main>
+
+    <div id="reminderAlert" class="alert-modal">
+        <div class="alert-content">
+            <h2>🔔 Time for your reminder!</h2>
+            <p id="alertMessage"></p>
+            <button onclick="dismissAlert()">Got it!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
